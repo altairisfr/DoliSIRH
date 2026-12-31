@@ -359,12 +359,12 @@ if (empty($resHook)) {
         $task->fetch($taskID);
 
         $task->timespent_date     = $timestamp;
-        $task->timespent_datehour = $timestamp + ($dateHour * 3600) + ($dateMin * 60);
+        $task->timespent_datehour = $timestamp + ((int) $dateHour * 3600) + ((int) $dateMin * 60);
         if ($dateHour > 0 || $dateMin > 0) {
             $task->timespent_withhour = 1;
         }
         $task->timespent_note     = $comment;
-        $task->timespent_duration = ($hour * 3600) + ($min * 60);
+        $task->timespent_duration = ((int) $hour * 3600) + ((int) $min * 60);
         $task->timespent_fk_user  = $user->id;
 
         if ($task->timespent_duration > 0) {
